@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Single-molecule data | MCV Data Archive</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f7;color:#133339;font:16px/1.5 system-ui,sans-serif}main,header,footer{width:min(1140px,91%);margin:auto}header,nav,.line,summary,.entry,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding:22px 0}header b{font-size:18px;letter-spacing:-.5px}header svg{vertical-align:middle;margin-right:10px}a,button{color:#08685e;font:inherit;font-weight:550;text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}button{background:none;border:0;padding:0}nav{gap:28px;font-size:14px}.hero{background:#07363c;border-radius:16px;overflow:hidden;position:relative;padding:42px 4%;color:white}#art{position:absolute;right:-3%;top:0;height:100%;width:46%;mask-image:linear-gradient(90deg,transparent,black 28%)}.hero>div{position:relative;width:64%}small,.tag{font:600 12px/1.5 monospace;letter-spacing:1.5px;text-transform:uppercase;color:#87dfce}h1,h2,h3,p{margin:0}h1{font:normal clamp(32px,3.4vw,48px)/1.1 Georgia;letter-spacing:-1.1px;margin:17px 0 22px}.hero p{color:#c3dfdb;font-size:15px}.layout{display:grid;grid-template-columns:1fr 305px;gap:36px;margin:36px 0}h2{font:normal 31px Georgia;letter-spacing:-.6px}h3{font-size:18px}.note,.sub,footer{font-size:14px;color:#52696d}.note{margin:9px 0 18px}input{font:inherit;width:100%;padding:12px 16px 12px 42px;border-radius:8px;border:1px solid #c7d5d4;background:white;color:inherit}.search{position:relative}.search svg{position:absolute;top:15px;left:14px}#tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}#tabs button{border-radius:40px;color:#435e61;padding:7px 14px;font-size:14px}#tabs button[aria-pressed=true]{background:#105950;color:white}details,article{background:white;border:1px solid #d8e2df;border-radius:12px;margin-bottom:10px}summary{cursor:pointer;list-style:none;padding:18px 20px;justify-content:flex-start}summary::-webkit-details-marker{display:none}.mark{color:#0c766a;background:#e3f4ef;display:grid;place-items:center;width:42px;height:42px;border-radius:10px;flex:none}.mark svg{width:25px}summary:after{content:'+';font:23px Arial;margin-left:auto;color:#277069}details[open] summary:after{content:'−'}summary b{display:block;font-size:17px}.files{padding:0 20px 16px;overflow-wrap:anywhere}.entry{border-top:1px solid #e4ebe9;padding:10px 0;font-size:14px}.entry a{flex-shrink:0}article{padding:22px;margin-bottom:18px}.tag{color:#207165}article a{display:block;margin-top:6px}.record{border-top:1px solid #dbe6e2;margin-top:16px;padding-top:15px}.record b{font-size:15px}.record p{margin-top:4px}#guide{background:#e7f2ed;border:none}#guide p{margin:10px 0;font-size:15px}#guide button{font-size:14px}footer{padding:22px 0 36px;border-top:1px solid #d4dfdc}#status{font-size:13px;color:#546a6d;margin:15px 0}#status button{margin-left:6px}dialog{max-width:min(480px,94%);padding:28px;border:0;border-radius:14px;color:inherit}dialog::backdrop{background:#052f38aa}li{margin-bottom:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:10px}.hero>div{width:85%}#art{opacity:.5}.hero{padding:28px}nav{gap:12px}}@media(max-width:620px){header{align-items:flex-start;flex-direction:column;gap:10px}nav{gap:24px}.hero>div{width:100%}#art{opacity:.22;width:85%}.hero{padding:24px 20px}h1{font-size:30px}.layout{margin-top:24px}summary{padding:15px;gap:12px}#tabs button{padding:6px 9px}.entry,footer{align-items:start;flex-direction:column;gap:6px}}
+#lakeview{max-width:850px;margin:36px auto;scroll-margin-top:20px}#lakeview summary{color:#095f57}.instructions{padding:0 24px 20px;overflow-wrap:anywhere}.instructions p{margin:.7em 0}.instructions li{margin:.3em 0}.instructions li p{margin:0}.instructions pre{overflow:auto;background:#edf5f4;padding:15px;border-radius:8px;font-size:14px}summary:after{flex-shrink:0}#lakeview{max-width:none;background:#e7f2ed;border-radius:14px;margin:24px 0;padding:22px 26px}#lakeview>ol{padding-left:23px}#lakeview>ol li{margin:7px 0}#lakeview a{text-decoration:underline}#lakeview code{font-size:.95em}.manual{margin:0}.manual>summary{padding:12px 16px}.manual>details{margin:0 10px 10px}@media(max-width:620px){#lakeview{padding:16px}#lakeview h2{font-size:25px}}</style>
+<header><b><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#105950"/><path d="M7 9q9 0 9 7t9 7M7 23q9 0 9-7t9-7" stroke="#abf4dd" stroke-width="3" fill="none"/></svg>MCV Data Archive</b><nav><a href="#browse">Data index</a><a href="#lakeview">Lakeview instructions</a></nav></header>
+<main><section class="hero"><svg id="art" viewBox="0 0 500 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><small>MCV &nbsp; / &nbsp; Single-molecule data</small><h1>A Human Tumor Virus Recruits HSP70 Chaperone to Remodel Its Replisome on DNA</h1><p>Li Wan et al. &nbsp; · &nbsp; University of Pittsburgh</p></div></section>
+<section id="lakeview"><h2>How to open H5 files in LUMICKS Lakeview</h2><ol>
+<li><strong>Install Lakeview.</strong> Download <a href="https://www.lumicks.com/documentation/lakeview">LUMICKS Lakeview</a> for Windows or macOS (Apple Silicon or Intel).</li>
+<li><strong>Download a file.</strong> Under <a href="#browse">Browse by condition</a>, expand an experimental condition and select Download. Wait for the download to finish.</li>
+<li><strong>Check the file extension.</strong> Some files have no extension. Add <code>.h5</code> to a local copy before importing it. For example, rename <code>mNLT-1</code> to <code>mNLT-1.h5</code>.</li>
+<li><strong>View the kymograph.</strong> In Lakeview, create or open a project, import the <code>.h5</code> file, then select a kymograph and choose the fluorescence channel or composite view.</li>
+</ol><details class="manual"><summary><b>Full Lakeview instructions and troubleshooting</b></summary><details id="step1"><summary><b>01 &nbsp; Software Requirements</b></summary><div class="instructions"><p><strong>LUMICKS Lakeview (recommended for data visualization)</strong></p>
+<p>Lakeview is a graphical software application developed by LUMICKS for the visualization, organization, export, and analysis of single-molecule experimental data. No programming experience is required for routine data visualization.</p>
+<p>Lakeview can be downloaded from the official LUMICKS website:</p>
+<p><a href="https://www.lumicks.com/documentation/lakeview">https://www.lumicks.com/documentation/lakeview</a></p>
+<p>Installers are available for:</p>
+<ul>
+<li>
+<p>Windows</p>
+</li>
+<li>
+<p>macOS (Apple Silicon)</p>
+</li>
+<li>
+<p>macOS (Intel)</p>
+</li>
+</ul>
+<p>Download and install the appropriate version for your operating system.</p></div></details><details id="step2"><summary><b>02 &nbsp; Downloading the Raw Data</b></summary><div class="instructions"><ol>
+<li>
+<p>Open a condition under Browse by condition and select Download for the file you need.</p>
+</li>
+<li>
+<p>Check the filename against the experimental condition.</p>
+</li>
+<li>
+<p>Download the file to a local directory.</p>
+</li>
+<li>
+<p>Ensure that the download is complete before attempting to open the file.</p>
+</li>
+</ol>
+<p>Individual files may be several gigabytes in size. Sufficient local storage space is therefore recommended.</p>
+<p>The original .h5 files should be retained without modification to preserve the underlying experimental data and associated metadata.</p></div></details><details id="step3"><summary><b>03 &nbsp; Importing Data into Lakeview</b></summary><div class="instructions"><ol>
+<li>
+<p>Launch Lakeview.</p>
+</li>
+<li>
+<p>Create a new project or open an existing project.</p>
+</li>
+<li>
+<p>Locate the data import function.</p>
+</li>
+<li>
+<p>Navigate to the directory containing the downloaded .h5 files.</p>
+</li>
+<li>
+<p>Select one or multiple files and import them into the project.</p>
+</li>
+<li>
+<p>Allow Lakeview to load and organize the experimental data.</p>
+</li>
+<li>
+<p>Select an imported file to inspect its available measurements.</p>
+</li>
+</ol>
+<p>Depending on the original acquisition settings, individual HDF5 files may contain:</p>
+<ul>
+<li>
+<p>Fluorescence kymographs</p>
+</li>
+<li>
+<p>Two-dimensional confocal fluorescence scans</p>
+</li>
+<li>
+<p>Force measurements</p>
+</li>
+<li>
+<p>Distance measurements</p>
+</li>
+<li>
+<p>Force&ndash;distance curves</p>
+</li>
+<li>
+<p>Experimental markers</p>
+</li>
+<li>
+<p>Acquisition metadata</p>
+</li>
+</ul>
+<p>Not all measurement types are necessarily present in every file.</p></div></details><details id="step4"><summary><b>04 &nbsp; Visualizing Fluorescence Kymographs</b></summary><div class="instructions"><p>Kymographs constitute a major component of the single-molecule data provided in this repository.</p>
+<p>To visualize a kymograph:</p>
+<ol>
+<li>
+<p>Select the desired HDF5 file within Lakeview.</p>
+</li>
+<li>
+<p>Locate the kymograph measurement associated with the file.</p>
+</li>
+<li>
+<p>Select the kymograph to open it in the visualization workspace.</p>
+</li>
+<li>
+<p>Select the fluorescence detection channel or combined-channel display.</p>
+</li>
+<li>
+<p>Adjust the display intensity and contrast as necessary.</p>
+</li>
+<li>
+<p>Use the zoom and navigation controls to examine individual fluorescence events or regions of interest.</p>
+</li>
+</ol>
+<p>In a typical kymograph:</p>
+<ul>
+<li>
+<p>The horizontal axis represents elapsed acquisition time, expressed in seconds (s).</p>
+</li>
+<li>
+<p>The vertical axis represents spatial position along the confocal scan line, expressed in micrometers (&micro;m).</p>
+</li>
+<li>
+<p>Pixel intensity represents the fluorescence signal detected at the corresponding spatial position and time point.</p>
+</li>
+</ul>
+<p>Persistent fluorescent signals may represent prolonged association of fluorescently labeled molecules with the DNA substrate, whereas changes in signal position or intensity may reflect molecular movement, association, dissociation, changes in oligomeric state, or photophysical processes.</p>
+<p>Interpretation of individual events should be performed in conjunction with the experimental conditions and corresponding figure legends in the manuscript.</p></div></details><details id="step5"><summary><b>05 &nbsp; Selecting Fluorescence Channels</b></summary><div class="instructions"><p>Depending on the experimental configuration, fluorescence signals may have been acquired using multiple detection channels.</p>
+<p>Lakeview allows users to inspect individual fluorescence channels or visualize multiple channels simultaneously.</p>
+<p>To examine individual channels:</p>
+<ol>
+<li>
+<p>Open the desired kymograph.</p>
+</li>
+<li>
+<p>Locate the fluorescence channel selection controls.</p>
+</li>
+<li>
+<p>Select the channel of interest.</p>
+</li>
+<li>
+<p>Adjust the display range for that channel.</p>
+</li>
+<li>
+<p>Repeat for additional channels as required.</p>
+</li>
+</ol>
+<p>For multicolor experiments, a composite display can be used to examine the spatial and temporal relationships between fluorescent signals.</p>
+<p>Fluorescent labels used in this study include, where applicable:</p>
+<ul>
+<li>
+<p>mNeonGreen</p>
+</li>
+<li>
+<p>EGFP</p>
+</li>
+<li>
+<p>mScarlet</p>
+</li>
+<li>
+<p>HaloTag&ndash;JF549</p>
+</li>
+<li>
+<p>HaloTag&ndash;JF646</p>
+</li>
+</ul>
+<p>The assignment of individual fluorescence channels to specific proteins or fluorophores depends on the experimental configuration. Readers should consult the corresponding figure legends and Methods section rather than infer molecular identity solely from the displayed color.</p></div></details><details id="step6"><summary><b>06 &nbsp; Adjusting Fluorescence Intensity and Contrast</b></summary><div class="instructions"><p>The default display settings may not be optimal for every dataset.</p>
+<p>To improve visualization:</p>
+<ol>
+<li>
+<p>Select the fluorescence channel of interest.</p>
+</li>
+<li>
+<p>Locate the intensity or contrast adjustment controls.</p>
+</li>
+<li>
+<p>Adjust the lower display limit to reduce the visibility of background fluorescence.</p>
+</li>
+<li>
+<p>Adjust the upper display limit to visualize fluorescent signals without excessive saturation.</p>
+</li>
+<li>
+<p>Repeat independently for additional channels when necessary.</p>
+</li>
+</ol>
+<p>These adjustments affect the visualization of fluorescence signals and should not be interpreted as changes in the underlying raw data.</p>
+<p>When comparing fluorescence intensities between experimental conditions, equivalent display ranges should be used whenever appropriate. Quantitative fluorescence measurements should be derived from the underlying numerical data rather than from contrast-adjusted screenshots.</p></div></details><details id="step7"><summary><b>07 &nbsp; Examining Individual Molecular Events</b></summary><div class="instructions"><p>The visualization and navigation tools in Lakeview can be used to inspect individual molecular events within a kymograph.</p>
+<p>Examples include:</p>
+<ul>
+<li>
+<p>Protein association with DNA</p>
+</li>
+<li>
+<p>Protein dissociation from DNA</p>
+</li>
+<li>
+<p>Changes in fluorescence intensity</p>
+</li>
+<li>
+<p>Protein movement along DNA</p>
+</li>
+<li>
+<p>Spatial and temporal colocalization</p>
+</li>
+<li>
+<p>Photobleaching events</p>
+</li>
+<li>
+<p>Changes in molecular occupancy</p>
+</li>
+</ul>
+<p>Zoom into the region of interest and inspect the relevant fluorescence channels individually and in combination.</p>
+<p>The temporal and spatial calibration associated with each measurement should be used when estimating event duration or molecular position.</p>
+<p>Apparent colocalization alone does not establish direct molecular interaction, and fluorescence intensity changes should be interpreted in the context of the labeling strategy, acquisition parameters, and experimental controls.</p></div></details><details id="step8"><summary><b>08 &nbsp; Visualizing Additional Experimental Measurements</b></summary><div class="instructions"><p>Where available, Lakeview can also be used to inspect other measurements stored within the HDF5 files.</p>
+<p><strong>Two-dimensional confocal scans</strong></p>
+<p>Select the corresponding scan to examine the spatial distribution of fluorescence signals and the position of the DNA tether.</p>
+<p><strong>Experimental markers</strong></p>
+<p>Experimental markers, where available, may assist in identifying specific acquisition periods or experimental events.</p></div></details><details id="step9"><summary><b>09 &nbsp; Exporting Images and Experimental Data</b></summary><div class="instructions"><p>Lakeview provides export functions for further visualization and analysis.</p>
+<p>To export a kymograph or fluorescence image:</p>
+<ol>
+<li>
+<p>Open the measurement of interest.</p>
+</li>
+<li>
+<p>Select the desired fluorescence channel or composite display.</p>
+</li>
+<li>
+<p>Adjust the visualization settings as appropriate.</p>
+</li>
+<li>
+<p>Locate the export function.</p>
+</li>
+<li>
+<p>Select the desired output format from the available options.</p>
+</li>
+<li>
+<p>Save the exported file to a local directory.</p>
+</li>
+</ol>
+<p>Available export formats and options may vary depending on the installed Lakeview version and the measurement type.</p>
+<p>For quantitative analysis, use numerical data or raw image data rather than screenshots or rendered images.</p>
+<p>The original HDF5 files should be retained as the primary source of experimental data.</p></div></details><details id="step10"><summary><b>10 &nbsp; Quantitative Analysis Using Lakeview</b></summary><div class="instructions"><p>Depending on the software version and measurement type, Lakeview provides tools for fluorescence event tracking and quantitative single-molecule analysis.</p>
+<p>These tools may be used to investigate:</p>
+<ul>
+<li>
+<p>Molecular binding positions</p>
+</li>
+<li>
+<p>Binding event durations</p>
+</li>
+<li>
+<p>Molecular trajectories</p>
+</li>
+<li>
+<p>Binding and dissociation kinetics</p>
+</li>
+<li>
+<p>Diffusion characteristics</p>
+</li>
+<li>
+<p>Spatial and temporal relationships between fluorescence signals</p>
+</li>
+</ul>
+<p>Tracking parameters, detection thresholds, background correction procedures, and event-selection criteria should be documented when performing quantitative analysis.</p>
+<p>Lakeview provides a convenient platform for independent data exploration. However, reproduction of the quantitative results reported in the manuscript requires adherence to the analysis procedures, experimental definitions, and statistical methods described in the manuscript.</p></div></details><details id="step11"><summary><b>11 &nbsp; Alternative Data Access Using LUMICKS Pylake</b></summary><div class="instructions"><p>For users interested in programmatic access, custom analysis, or automated processing of multiple datasets, the HDF5 files can also be accessed using the LUMICKS Pylake Python package.</p>
+<p>Official documentation:</p>
+<p><a href="https://lumicks-pylake.readthedocs.io/en/stable/">https://lumicks-pylake.readthedocs.io/en/stable/</a></p>
+<p>Pylake can be installed using pip:</p>
+<p><code>python -m pip install lumicks.pylake matplotlib</code></p>
+<p>The following example demonstrates how to open an HDF5 file and list the available kymographs:</p>
+<pre><code>import lumicks.pylake as lk
+file = lk.File("example.h5")
+print(file)
+print(list(file.kymos.keys()))</code></pre>
+<p>To visualize the first available kymograph:</p>
+<pre><code>import matplotlib.pyplot as plt
+kymo = next(iter(file.kymos.values()))
+kymo.plot("rgb")
+plt.show()</code></pre>
+<p>To access individual fluorescence channels:</p>
+<pre><code>red = kymo.get_image("red")
+green = kymo.get_image("green")
+blue = kymo.get_image("blue")</code></pre>
+<p>To inspect the spatial and temporal calibration:</p>
+<pre><code>print(kymo.pixelsize_um)
+print(kymo.line_time_seconds)</code></pre>
+<p>To export the kymograph as a TIFF image:</p>
+<pre><code>kymo.export_tiff("kymograph.tiff")</code></pre>
+<p>Replace <code>example.h5</code> with the name or full path of the downloaded HDF5 file.</p>
+<p>The example assumes that the selected file contains at least one kymograph. Available fluorescence channels and measurement types depend on the original acquisition configuration.</p></div></details><details id="step12"><summary><b>12 &nbsp; Troubleshooting</b></summary><div class="instructions"><p><strong>The HDF5 file cannot be opened</strong></p>
+<ul>
+<li>
+<p>Confirm that the file has been downloaded completely.</p>
+</li>
+<li>
+<p>Confirm that the file retains its original .h5 extension.</p>
+</li>
+<li>
+<p>Update Lakeview to a compatible version.</p>
+</li>
+<li>
+<p>Attempt to access the file using Pylake if necessary.</p>
+</li>
+</ul>
+<p><strong>The fluorescence signal appears too weak or too bright</strong></p>
+<ul>
+<li>
+<p>Confirm that the appropriate fluorescence channel is selected.</p>
+</li>
+<li>
+<p>Adjust the lower and upper intensity display limits.</p>
+</li>
+<li>
+<p>Inspect individual fluorescence channels separately.</p>
+</li>
+</ul>
+<p><strong>Lakeview is slow or unresponsive</strong></p>
+<ul>
+<li>
+<p>Large HDF5 files may require additional time to load.</p>
+</li>
+<li>
+<p>Import a smaller number of files at a time.</p>
+</li>
+<li>
+<p>Close unnecessary applications to free system memory.</p>
+</li>
+<li>
+<p>Store the downloaded files on a local drive.</p>
+</li>
+</ul>
+<p><strong>The displayed kymograph differs from the corresponding published figure</strong></p>
+<p>Published figures may contain cropped regions, adjusted display ranges, selected fluorescence channels, annotations, or other presentation-related modifications.</p>
+<p>Consult the corresponding figure legend and Methods section for details.</p></div></details><details id="step13"><summary><b>13 &nbsp; Additional Resources</b></summary><div class="instructions"><p><strong>Lakeview software and downloads</strong></p>
+<p><a href="https://www.lumicks.com/documentation/lakeview">https://www.lumicks.com/documentation/lakeview</a></p>
+<p><strong>Official Lakeview video tutorial</strong></p>
+<p><a href="https://www.youtube.com/watch?v=3HA8-6xh30w">https://www.youtube.com/watch?v=3HA8-6xh30w</a></p>
+<p>The tutorial covers data import, experimental markers, force&ndash;distance curves, confocal images, kymograph visualization, data export, and project management.</p>
+<p><strong>LUMICKS Pylake documentation</strong></p>
+<p><a href="https://lumicks-pylake.readthedocs.io/en/stable/">https://lumicks-pylake.readthedocs.io/en/stable/</a></p>
+<p><strong>Pylake kymograph tutorial</strong></p>
+<p><a href="https://lumicks-pylake.readthedocs.io/en/stable/tutorial/kymographs.html">https://lumicks-pylake.readthedocs.io/en/stable/tutorial/kymographs.html</a></p>
+<p><strong>LUMICKS University</strong></p>
+<p><a href="https://www.lumicks.com/documentation/university">https://www.lumicks.com/documentation/university</a></p></div></details></details></section><div class="layout"><section id="browse"><h2>Browse by condition</h2><p class="note">Start with LT alone for the control. For Fig. 2, compare LT binding with and without sT and explore the D44N mutants.</p>
+<div class="search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#567477" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input type="search" id="query" aria-label="Search conditions and files" placeholder="Search conditions or filenames"></div>
+<div id="tabs"></div><div id="rows"></div><div id="status" role="status"></div></section>
+<aside>
+
+<article><h3>Counting replicates</h3><p class="sub" style="margin-top:9px">File counts describe the archive. For the number of kymographs analyzed, see the figure legends.</p></article></aside></div></main>
+<footer>University of Pittsburgh<a href="#">Back to top ↑</a></footer>
+
+<script>
+const records=['24982503',null]; // Set the second Zenodo record ID here.
+const groups=[['LT alone','mNLT · Control','Binding'],['LT + sT','mNLT + sT','Binding'],['LT D44N + sT','LT mutant','Mutants'],['LT + sT D44N','sT mutant','Mutants'],['LT + sT LSD','sT LSD mutant','Mutants'],['VER-155008','HSP70 inhibitor','Inhibitors'],['MAL3-101','HSP70 inhibitor','Inhibitors'],['MKT-077','HSP70 inhibitor','Inhibitors'],['Photobleaching','PhotobleachingTest','Controls'],['Other files','Additional data and documentation','Other']];
+const $=id=>document.getElementById(id),base='https://zenodo.org/records/';
+let art='',seed=812;
+function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+for(let i=0;i<620;i++)art+='<circle cx="'+rnd()*500+'" cy="'+rnd()*320+'" r="'+rnd()*1.5+'" fill="#94ffe1" opacity="'+rnd()*.42+'"/>';
+art+='<g transform="translate(280 153) rotate(-33)">';
+for(let i=-380;i<380;i+=6){let a=i/46,y=74*Math.sin(a),z=Math.cos(a);art+='<path d="M'+i+' '+y+'v'+(-2*y)+'" stroke="#a4eada" stroke-width="1.5" opacity=".32"/>';for(let j of [-1,1]) art+='<circle cx="'+i+'" cy="'+j*y+'" r="'+(4+j*z*1.65)+'" fill="'+(j==1?'#7ae6cd':'#ffc380')+'" opacity="'+(.68+.3*j*z)+'"/>'}
+$('art').innerHTML=art+'</g>';
+const snapshot=["mNLT-6", "mNLT-11", "mNLT+sT-3", "PhotobleachingTest-HaloTag-JF646-sT.h5", "mNLTD44N+sT-1", "sTGFP-6", "mNLT-5", "mNLT+sT-12", "mNLT+sT-5", "mNLT+sTD44N-3", "mNLT+sTD44N-1", "mNLT-10", "mNLT-1", "sTGFP-4", "LT+sT+MAL3-101-1", "mNLT+sT-10", "mNLT-7", "mNLT-3", "mNLT+sT-4", "PhotobleachingTest-mNeongreen-sT.h5", "sTGFP-5", "sTGFP-1", "mNLT+sT-8", "mNLT-9", "mNLT+sT-11", "PhotobleachingTest-HaloTag-JF549-sT.h5", "mNLT+sT-1", "mNLT+sT-6", "mNLT+sT-9", "mNLT+sT-7", "mNLT-8", "mNLT+sT-2", "LT+sT+Ver155008-1", "mNLTD44N+sT-3", "mNLT+sTLSD-1", "mNLT-4", "mNLTD44N+sT-2", "mNLT-12", "sTGFP-3", "mNLT-2", "mNLT+sTLSD-2", "mNLT+sTD44N-2", "mNLT+sTD44N-4", "GFP-1", "GFP-2", "LT+sT+Ver155008-2", "sTGFP-2", "LT+sT+MKT-077-1", "mNLT+sTLSD-6", "mNLT+sTLSD-3", "mNLT+sTLSD-4", "LT+sT+MAL3-101-3", "LT+sT+Ver155008-3", "LT+sT+MKT-077-4", "mNsT+LTmS-3", "mNsT+LTmS-2", "mNsT+LTmS-1", "mNLT+sTLSD-5", "LT+sT+MAL3-101-6", "mNsT+LTmS-4", "mNsT+LTmS-5", "LT+sT+MAL3-101-2", "mNsT+LTmS-6", "LT+sT+MAL3-101-4", "LT+sT+MKT-077-2", "LT+sT+MKT-077-3", "LT+sT+MKT-077-5"];
+let mode='All',files=[],state='loading';
+function group(name){
+ const s=norm(name);
+ // Evaluate specific treatments and mutants before generic LT + sT prefixes.
+ if(s.includes('mkt077')||s.includes('mkt77'))return 7;
+ if(s.includes('ver155008'))return 5;
+ if(s.includes('mal3101'))return 6;
+ if(s.includes('stlsd'))return 4;
+ if(s.includes('std44n'))return 3;
+ if(s.includes('ltd44n'))return 2;
+ if(s.includes('photobleach'))return 8;
+ if(/^(mn)?ltst/.test(s))return 1;
+ if(/^(mn)?lt[0-9]/.test(s))return 0;
+ return 9;
+}
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function draw(){
+let term=norm($('query').value);
+$('tabs').replaceChildren();for(let label of ['All','Binding','Mutants','Inhibitors','Controls','Other']){let b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',mode===label);b.onclick=()=>{mode=label;draw()};$('tabs').append(b)}
+$('rows').replaceChildren();
+[0,1,8,2,3,4,5,6,7,9].forEach(i=>{
+const [title,desc,cat]=groups[i];
+if(mode!=='All'&&mode!==cat)return;
+let hit=norm(title+' '+desc+' '+cat).includes(term),list=files.filter(f=>group(f.key)===i&&(hit||norm(f.key).includes(term)));
+if(!hit&&!list.length)return;
+let d=document.createElement('details');d.open=!!term&&!!list.length;
+d.innerHTML='<summary><span class="mark"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 6Q3 4 5 4H10L13 7H20Q22 7 22 9V18Q22 20 20 20H5Q3 20 3 18ZM3 10H22"/></svg></span><span><b>'+title+'</b><span class="sub">'+desc+(list.length?' · '+list.length+' file'+(list.length===1?'':'s'):'')+'</span></span></summary><div class="files"></div>';
+let box=d.lastChild;
+if(!list.length){box.classList.add('sub');box.textContent=state==='loading'?'Loading files…':files.length?'No matching files in the current index.':'The file list is unavailable. Select Refresh below to retry.'}
+for(let f of list){let row=document.createElement('div');row.className='entry';let n=document.createElement('span');n.textContent=f.key;let a=document.createElement('a');a.textContent='Download ↗';a.href=base+f.id+'/files/'+encodeURIComponent(f.key)+'?download=1';row.append(n,a);box.append(row)}
+$('rows').append(d)});
+if(!$('rows').children.length)$('rows').textContent='No matches. Try another search or select All.';
+}
+$('query').oninput=draw;
+async function refresh(){state='loading';$('status').textContent='Loading filenames from Zenodo…';draw();
+let results=await Promise.allSettled(records.filter(Boolean).map(async id=>{let r=await fetch('https://zenodo.org/api/records/'+id,{signal:AbortSignal.timeout(8500)});if(!r.ok)throw Error();let data=await r.json();if(!data.files?.length)throw Error();return data.files.map(f=>({id,key:f.key}))}));
+files=results.flatMap((r,i)=>r.value||(records.filter(Boolean)[i]==='24982503'?snapshot.map(key=>({key,id:'24982503'})):[])).sort((a,b)=>a.key.localeCompare(b.key,'en',{numeric:true}));state='ready';draw();$('status').textContent=results.some(r=>r.status==='rejected')?'Live updates unavailable. Showing saved filenames where available. ':'Files are grouped by filename. ';let b=document.createElement('button');b.onclick=refresh;b.textContent='Refresh';$('status').append(b)}
+refresh()
+</script></html>
